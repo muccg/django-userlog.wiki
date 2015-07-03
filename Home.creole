@@ -1,3 +1,5 @@
-* How it works
-* Development
-* Releases
+In case you would like to know the technical details please go to the [[how it works]] page.
+
+For developer specific information you probably also want to read the [[development]] page.
+
+New releases will be announced on the [[Releases]] page.
