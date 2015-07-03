@@ -1,0 +1,55 @@
+=Releases=
+
+==Release 2.1.0==
+
+Release adds support for [[https://docs.djangoproject.com/en/1.8/topics/migrations/|Django Migrations]] (requires at least Django 1.8).
+
+South migrations are still supported.
+
+The code repository has moved from Mercurial format on Bitbucket to Git on Github.
+
+==Release 2.0.0==
+
+Release adds support for [[https://docs.djangoproject.com/en/1.5/topics/auth/customizing/#substituting-a-custom-user-model|custom User models]] (requires at least Django 1.5).
+
+==Release 0.2.1==
+
+Minor release that adds zip_safe=False to the setup.py file to avoid zipped egggs (needed by ccg platform)
+
+==Release 0.2==
+
+===Contains===
+
+* adds the new field Forwarded By to the logs. This field will contain a list of proxies  between the client and the web server that forwarded the request.
+
+* adds South as a requirement
+* makes the following deprecation warning go away:
+
+{{{
+'DeprecationWarning: Authentication backends without a `supports_inactive_user` attribute are deprecated. Please define it in <class 'userlog.backend.AuthFailedLoggerBackend'>
+}}}
+
+
+===Upgrade process===
+
+This release added South as a requirement to make upgrading to newer versions that contain DB schema changes easier.
+
+To upgrade an existing Userlog installation please follow the steps below:
+
+* Install the new userlog from the downloads page ([[https://bitbucket.org/ahunter_ccg/django-userlog/downloads/django_userlog-0.2.tar.gz]])
+* Install and configure South (skip these if you already had South installed)
+** Install South
+** Add south to your 'settings.INSTALLED_APPS' 
+** run 'syncdb' to add South's DB tables 
+* because userlog just started using South you will have to fake the first migration. 
+
+{{{
+$ ./manage.py migrate userlog 0001 --fake
+}}}
+* migrate the userlog app to the latest migration
+
+{{{
+$ ./manage.py migrate userlog
+}}}
+
+Done.
